@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bantahay — Operator Login</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <div class="login-wrapper">
+    <!-- Subtle Architectural Grid Background -->
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <main class="login-card">
+      <!-- Header / Brand -->
+      <div class="login-header">
+        <div class="brand-badge">
+          <span class="status-dot"></span>
+          <span>BANTAHAY · SPATIAL MONITOR</span>
+        </div>
+        <h1 id="form-title">Operator Sign In</h1>
+        <p id="form-subtitle">Authenticate to access Zone 01 telemetry &amp; controls.</p>
+      </div>
+
+      <!-- Status / Error Alert Banner -->
+      <div class="auth-alert hidden" id="auth-alert" role="alert"></div>
+
+      <!-- Auth Form -->
+      <form id="auth-form" novalidate>
+        <div class="form-group">
+          <label for="email">Operator Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="operator@bantahay.local"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="password">Password</label>
+            <button type="button" class="link-btn" id="forgot-password-btn">Forgot password?</button>
+          </div>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" class="toggle-pw-btn" id="toggle-pw-btn" aria-label="Show password">
+              Show
+            </button>
+          </div>
+        </div>
+
+        <!-- Confirm Password (Shown only in Register mode) -->
+        <div class="form-group hidden" id="confirm-group">
+          <label for="confirm-password">Confirm Password</label>
+          <input
+            type="password"
+            id="confirm-password"
+            name="confirm-password"
+            placeholder="••••••••"
+            autocomplete="new-password"
+          />
+        </div>
+
+        <button type="submit" class="submit-btn" id="submit-btn">
+          Access Monitor
+        </button>
+      </form>
+
+      <!-- Mode Switch Footer -->
+      <div class="login-footer">
+        <span id="toggle-prompt">Need operator credentials?</span>
+        <button type="button" class="link-btn" id="toggle-mode-btn">Register Node Access</button>
+      </div>
+
+      <div class="system-meta">
+        <span>NODE: ZONE 01</span>
+        <span>FIREBASE AUTH · ASIA-SE1</span>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="login.js"></script>
+</body>
+</html>
