@@ -10,6 +10,27 @@ import {
   remove
 } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js';
 
+import {
+  getAuth,
+  onAuthStateChanged,
+  signOut
+} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
+const auth = getAuth(app);
+
+onAuthStateChanged(auth, (user) => {
+  if (!user) {
+    window.location.replace('login.html');
+  }
+});
+
+const logoutBtn = document.getElementById('logout-btn');
+if (logoutBtn) {
+  logoutBtn.addEventListener('click', async () => {
+    await signOut(auth);
+    window.location.replace('login.html');
+  });
+}
+
 // ==========================================
 // 1. FIREBASE REALTIME DATABASE SETUP
 // ==========================================
